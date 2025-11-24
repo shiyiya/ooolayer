@@ -39,8 +39,8 @@ export const dot = $.css({
 export const hit = $.css({
   position: 'absolute',
   left: '0',
-  'border-radius': '2px',
-  padding: '6px 8px',
+  'border-radius': '4px',
+  padding: '4px 6px',
   'background-color': 'var(--shadow-background-color)',
   color: '#fff',
   'z-index': '2',

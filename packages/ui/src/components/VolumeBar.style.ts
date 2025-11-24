@@ -15,6 +15,8 @@ export const volumeValue = $.css(`
   line-height: 28px;
   margin-bottom: 2px;
   font-size: 0.75em;
+  color: #ccc;
+  font-weight: 700;
 `)
 
 export const track = $.css(`
