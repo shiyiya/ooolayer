@@ -2,17 +2,18 @@ import { ConfigEnv, defineConfig } from 'vite'
 
 export default defineConfig((_: ConfigEnv) => ({
   assetsInclude: ['**/*.srt', '**/*.xml', '**/*.flv'],
-  // build: {
-  //   rollupOptions: {
-  //     external: [
-  //       'webtorrent/webtorrent.min.js',
-  //       'hls.js/dist/hls.min.js',
-  //       'mpegts.js/dist/mpegts.js',
-  //       'shaka-player/dist/shaka-player.compiled',
-  //       'dashjs'
-  //     ]
-  //   }
-  // },
+  build: {
+    outDir: 'prod'
+    // rollupOptions: {
+    //   external: [
+    //     'webtorrent/webtorrent.min.js',
+    //     'hls.js/dist/hls.min.js',
+    //     'mpegts.js/dist/mpegts.js',
+    //     'shaka-player/dist/shaka-player.compiled',
+    //     'dashjs'
+    //   ]
+    // }
+  },
   plugins: [
     {
       name: 'ignore-external-in-dev-runtime',

@@ -28,7 +28,7 @@ export const controllerBottomWrap = $.css({
   bottom: 0,
   'z-index': 7,
   padding: '0 0.5em',
-  transition: 'transform 0.3s ease, padding 0.3s ease',
+  transition: 'transform 0.3s ease, padding 0.3s ease,opacity 0.3s ease',
   'min-height': 'var(--control-bar-height)',
   '&::before': {
     position: 'absolute',
@@ -37,11 +37,12 @@ export const controllerBottomWrap = $.css({
     display: 'block',
     bottom: 0,
     left: 0,
+    height: '140px',
     'z-index': -1,
-    top: '-1em',
+    // top: '-1em',
     transition: 'opacity 0.3s ease',
     'pointer-events': 'none',
-    'background-image': 'linear-gradient(transparent, rgba(0, 0, 0, .3))'
+    'background-image': 'linear-gradient(180deg,transparent 16.87%,rgba(0,0,0,.5) 94%)'
   },
 
   //TODO: support display-mode
@@ -51,7 +52,8 @@ export const controllerBottomWrap = $.css({
 
   [`@global .${controllerHidden} &`]: {
     'pointer-events': 'none',
-    transform: 'translateY(calc(100% - 0.55em))',
+    // transform: 'translateY(calc(100% - 0.55em))',
+    opacity: 0,
     padding: 0,
     '&::before': { opacity: 0 }
   },

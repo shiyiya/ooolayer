@@ -12,7 +12,7 @@ export const controlBar = $.css({
   right: 0,
   'z-index': 7,
   padding: '0.5em 0.5em 0',
-  transition: 'transform 0.3s ease',
+  transition: 'transform 0.3s ease,opacity 0.3s ease',
   height: 'var(--control-bar-height)',
   color: '#fff',
 
@@ -29,11 +29,11 @@ export const controlBar = $.css({
     display: 'block',
     top: 0,
     left: 0,
-    bottom: '-1em',
+    height: '240px',
     'z-index': -1,
     transition: 'opacity 0.3s ease',
     'pointer-events': 'none',
-    'background-image': 'linear-gradient(rgba(0, 0, 0, .3), transparent)'
+    'background-image': 'linear-gradient(0deg,transparent 16.87%,rgba(0,0,0,.3) 94%)'
   },
 
   '& > div:nth-child(1)': { overflow: 'hidden', flex: '1 1 0', 'margin-right': '0.5em' },
@@ -43,7 +43,8 @@ export const controlBar = $.css({
   },
 
   [`@global .${controllerHidden} &`]: {
-    transform: 'translateY(calc(-100%))',
+    // transform: 'translateY(calc(-100%))',
+    opacity: 0,
     '&::before': { opacity: 0 }
   }
 })
@@ -51,7 +52,7 @@ export const controlBar = $.css({
 const controlBarBackIcon = $.css('width: 2.5em;height: 2.5em;margin:0 -10px;transform: rotate(180deg);')
 
 const controlBarTitle = $.css(
-  'flex:1;font-size:1em;margin: 0 0.25em;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;'
+  'flex:1;font-size:16px;margin: 0 0.25em;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;'
 )
 
 const render = (it: UIInterface, el: HTMLDivElement) => {

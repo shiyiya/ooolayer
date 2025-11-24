@@ -34,7 +34,7 @@ export const root = (config: UiConfig) => {
     Object.assign(
       {
         '--primary-color': `${config.theme!.primaryColor}`,
-        '--shadow-background-color': 'rgba(28 ,28 ,28 , .9)',
+        '--shadow-background-color': '#141414cc',
         '--control-bar-height': config.theme!.controller?.display ? '2.5em' : 0,
 
         position: 'absolute',
@@ -106,8 +106,8 @@ export const tooltip = isMobile
 
       '&:hover': {
         '&::after': {
-          opacity: 1,
-          transform: 'translateX(-50%) scale(1)'
+          opacity: 1
+          // transform: 'translateX(-50%) scale(1)'
         },
 
         '&:not([data-tooltip-pos]):last-child::after': {
@@ -127,19 +127,19 @@ export const tooltip = isMobile
       },
 
       '&::after': {
+        transform: 'translateX(-50%) scale(1)',
+
         position: 'absolute',
         content: 'attr(aria-label)',
         bottom: '100%',
         left: '50%',
         'margin-bottom': '0.5em',
         'white-space': 'nowrap',
-        background: 'var(--shadow-background-color)',
-        transform: 'translate(-50%, 10px) scale(.8)',
-        'transform-origin': '50% 100%',
+        background: '#141414cc',
         opacity: 0,
-        padding: '6px 8px',
+        padding: '4px 6px',
         'border-radius': '2px',
-        transition: 'transform .2s ease .1s,opacity .2s ease .1s',
+        transition: 'opacity .2s ease .1s',
         'pointer-events': 'none',
         'font-size': '0.75em'
       },
@@ -147,8 +147,7 @@ export const tooltip = isMobile
       '&[data-tooltip-pos=down]::after': {
         top: '100%',
         bottom: 'auto',
-        'margin-top': '0.5em',
-        transform: 'translate(-50%, -10px) scale(.8)'
+        'margin-top': '0.5em'
       },
 
       '&[data-tooltip-pos=down]:last-child::after': {
@@ -156,15 +155,11 @@ export const tooltip = isMobile
         top: '100%',
         bottom: 'unset',
         left: 'auto',
-        'margin-top': '0.5em',
-        transform: 'translateY(-10px) scale(.8)',
-        'transform-origin': '100% 0'
+        'margin-top': '0.5em'
       },
 
       '&:not([data-tooltip-pos]):last-child::after': {
         right: 0,
-        left: 'auto',
-        transform: 'translateY(10px) scale(.8)',
-        'transform-origin': '100% 100%'
+        left: 'auto'
       }
     })

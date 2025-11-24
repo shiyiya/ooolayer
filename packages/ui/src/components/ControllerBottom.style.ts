@@ -3,7 +3,7 @@ import { icon } from '../style'
 
 export const time = $.css`
   font-variant-numeric: tabular-nums;
-  font-size: 0.875em;
+  font-size: 12px;
 `
 
 export const live = $.css(
@@ -18,7 +18,7 @@ export const expand = $.css(`
     box-sizing: border-box;
     transform: translate(50%, -100%);
     transition: opacity 0.2s ease, top 0.2s ease;
-    font-size: 0.875em;
+    font-size: 14px;
 `)
 
 export const expandBottom = $.css(`
@@ -68,6 +68,8 @@ export const dropItem = $.css({
   cursor: 'pointer',
   'text-align': 'center',
   'word-break': 'keep-all',
+  color: '#ccc',
+
 
   '&:nth-last-child(1)': {
     'margin-bottom': '0px'
@@ -111,21 +113,22 @@ export const controllers = $.css({
   [`& .${icon}.${textIcon}`]: {
     width: 'auto',
     'min-width': '2em',
-    'font-size': '0.875em',
+    'font-size': '14px',
     padding: '0 4px',
     'border-radius': '2px',
+    color: '#ccc',
 
     '& > *': {
       height: 'auto',
-      width: 'auto'
+      width: 'auto',
     }
   },
 
   [`& .${icon}`]: Object.assign(
     {
-      width: '2em',
-      height: isMobile ? 'auto' : '2em',
-      'margin-right': '0.5em',
+      width: '1.5em',
+      height: isMobile ? 'auto' : '1.5em',
+      'margin-right': '15px',
       'justify-content': 'center',
       'align-items': 'center',
       display: 'inline-flex',
@@ -137,9 +140,7 @@ export const controllers = $.css({
       }
     },
 
-    isMobile
-      ? { '&:active > *': { transform: 'scale(.9)' } }
-      : { '&:hover': { 'background-color': 'rgb(255 255 255 / .2)' } }
+    { '&:active > *': { transform: 'scale(.9)' } }
   )
 })
 

@@ -27,7 +27,6 @@ const render = (it: UIInterface) => {
 
   const hideCtrl = () => {
     if (
-      (!player.isPlaying && !isMobile) ||
       hasClass(player.$root, controllerHidden) ||
       hasClass(player.$root, settingShown) ||
       hasClass(player.$root, error) ||

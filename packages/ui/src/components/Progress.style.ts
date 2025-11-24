@@ -84,7 +84,7 @@ export const progress = $.css(
 
 export const progressInner = $.css({
   position: 'relative',
-  height: '0.33em',
+  height: '2px',
   width: '100%',
   'background-color': 'hsla(0, 0%, 100%, 0.2)',
 
