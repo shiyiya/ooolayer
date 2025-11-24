@@ -3,7 +3,14 @@ import { ConfigEnv, defineConfig } from 'vite'
 export default defineConfig((_: ConfigEnv) => ({
   assetsInclude: ['**/*.srt', '**/*.xml', '**/*.flv'],
   build: {
-    outDir: 'prod'
+    outDir: 'prod',
+    rollupOptions: {
+      output: {
+        assetFileNames: '[name][extname]',
+        chunkFileNames: '[name].js',
+        entryFileNames: '[name].js'
+      }
+    }
     // rollupOptions: {
     //   external: [
     //     'webtorrent/webtorrent.min.js',
