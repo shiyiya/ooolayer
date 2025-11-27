@@ -60,8 +60,8 @@ export const dropdownHoverable = $.css({
 })
 
 export const dropItem = $.css({
-  padding: '0 0.5em',
-  'min-width': '6em',
+  // padding: '0 0.5em',
+  'min-width': '70px',
   display: 'block',
   height: '2.4em',
   'line-height': '2.4em',
@@ -69,7 +69,6 @@ export const dropItem = $.css({
   'text-align': 'center',
   'word-break': 'keep-all',
   color: '#ccc',
-
 
   '&:nth-last-child(1)': {
     'margin-bottom': '0px'
@@ -120,7 +119,7 @@ export const controllers = $.css({
 
     '& > *': {
       height: 'auto',
-      width: 'auto',
+      width: 'auto'
     }
   },
 

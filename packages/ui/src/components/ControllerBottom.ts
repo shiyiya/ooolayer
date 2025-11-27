@@ -4,6 +4,8 @@ import { controllerHidden, icon, off, on, tooltip } from '../style'
 import { formatTime, screenShot } from '../utils'
 import renderVolumeBar from './VolumeBar'
 import renderProgress from './Progress'
+import renderSettings from './SettingsPanel'
+
 import { isFullscreen, isWebFullscreen } from '../listeners/fullscreen'
 
 import type { UIInterface } from '../types'
@@ -134,6 +136,27 @@ const render = (it: UIInterface, $el: HTMLDivElement) => {
         ${!isIOS ? `<div class=${expand}></div>` : ''}
       </div>
 
+      <div class="${dropdown} ${dropdownHoverable}">
+        <button class="${icon}" aria-label="Settings">
+            ${Icons.get('setting')}
+        </button>
+        <div class="${expand}"></div>
+      </div>
+
+      <div class="${dropdown} ${dropdownHoverable}">
+        <button class="${icon}" aria-label="Subtitle">
+            ${Icons.get('subtitle')}
+        </button>
+        <div class="${expand}"></div>
+      </div>
+
+      <div class="${dropdown} ${dropdownHoverable}">
+        <button class="${icon}" aria-label="Subtitle">
+            ${Icons.get('subtitle')}
+        </button>
+        <div class="${expand}"></div>
+      </div>
+
       ${
         config.screenshot
           ? `<button class="${icon} ${tooltip}" aria-label="${screenshotLabel}">
@@ -258,6 +281,8 @@ const render = (it: UIInterface, $el: HTMLDivElement) => {
   })
 
   $.render($dom, el)
+
+  renderSettings(it, $dom.querySelector(`[aria-label="Settings"] + .${expand}`)! as HTMLDivElement)
 }
 
 export default render

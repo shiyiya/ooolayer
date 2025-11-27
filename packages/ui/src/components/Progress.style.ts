@@ -21,7 +21,7 @@ export const dot = $.css({
     height: '1.4em',
     top: '0',
     left: '0',
-    margin: '-0.535em 0 0 -0.7em',
+    margin: '-0.6em 0 0 -0.7em',
     transform: isMobile ? 'none' : 'scale(0)',
     transition: 'transform 0.3s ease',
     'z-index': '1'
@@ -52,36 +52,6 @@ export const hit = $.css({
 
 export const progressDragging = $.css('/* progressDragging */')
 
-export const progress = $.css(
-  Object.assign(
-    {
-      position: 'relative',
-      'box-sizing': 'border-box',
-      padding: '0.5em',
-      cursor: 'pointer',
-      width: '100%',
-      'font-size': '0.75em',
-      transition: 'padding 0.3s ease',
-
-      [`&.${progressDragging} .${hit}, &.${progressDragging} .${thumbnailCls}, &.${progressDragging} .${vttThumbnailsCls}`]:
-        {
-          display: 'block'
-        }
-    },
-    isMobile
-      ? {
-          [`@global .${controllerHidden} .${dot} > *`]: {
-            transform: 'scale(0)'
-          }
-        }
-      : {
-          [`&.${progressDragging} .${dot} > *, &:hover .${dot} > *`]: {
-            transform: 'scale(1)'
-          }
-        }
-  )
-)
-
 export const progressInner = $.css({
   position: 'relative',
   height: '2px',
@@ -96,3 +66,37 @@ export const progressInner = $.css({
     'pointer-events': 'none'
   }
 })
+
+export const progress = $.css(
+  Object.assign(
+    {
+      position: 'relative',
+      'box-sizing': 'border-box',
+      padding: '0.5em',
+      cursor: 'pointer',
+      width: '100%',
+      'font-size': '0.75em',
+      transition: 'padding 0.3s ease',
+
+      [`&.${progressDragging} .${hit}, &.${progressDragging} .${thumbnailCls}, &.${progressDragging} .${vttThumbnailsCls}`]:
+        {
+          display: 'block'
+        },
+      [`&:hover .${progressInner}`]: {
+        height: '4px'
+      }
+    },
+
+    isMobile
+      ? {
+          [`@global .${controllerHidden} .${dot} > *`]: {
+            transform: 'scale(0)'
+          }
+        }
+      : {
+          [`&.${progressDragging} .${dot} > *, &:hover .${dot} > *`]: {
+            transform: 'scale(1)'
+          }
+        }
+  )
+)

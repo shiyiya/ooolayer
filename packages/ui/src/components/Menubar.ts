@@ -64,7 +64,7 @@ export default (it: UIInterface) => {
 
     if (menu.children) {
       $menu = `
-      <div class="${dropdown} ${dropdownHoverable}" data-dropdown-pos="${menu.position}" aria-label="${name}">
+      <div class="${dropdown} ${dropdownHoverable}" data-dropdown-pos="${menu.position || ''}" aria-label="${name}">
         ${$button}
         <div class='${expand} ${isTop ? expandBottom : ''}' role='menu'>
           ${children!
