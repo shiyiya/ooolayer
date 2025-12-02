@@ -84,7 +84,7 @@ const render = (it: UIInterface, $el: HTMLDivElement) => {
     player.locales.get('Pause'),
     player.locales.get('Screenshot'),
     player.locales.get('Picture in Picture'),
-    player.locales.get(player.isFullscreenEnabled ? 'Fullscreen' : 'WebFullscreen'),
+    player.locales.get('Fullscreen'),
     player.locales.get('Previous'),
     player.locales.get('Next')
   ]
@@ -179,6 +179,11 @@ const render = (it: UIInterface, $el: HTMLDivElement) => {
           : ''
       }
 
+      <button class="${icon} ${off} ${tooltip}" aria-label="WebFullscreen"">
+        ${Icons.get('webfullscreen')[0]}
+        ${Icons.get('webfullscreen')[1]}
+      </button>
+
       ${
         config.fullscreen
           ? `<button class="${icon} ${off} ${tooltip}" aria-label="${fullscreenLabel}">
@@ -206,6 +211,7 @@ const render = (it: UIInterface, $el: HTMLDivElement) => {
   const $time = $dom.querySelector<HTMLSpanElement>('.' + time)!
   const $fullscreen = $dom.querySelector<HTMLButtonElement>(`button[aria-label="${fullscreenLabel}"]`)!
   const $pip = $dom.querySelector<HTMLButtonElement>(`button[aria-label="${pipLabel}"]`)!
+  const $webfullscreen = $dom.querySelector<HTMLButtonElement>(`button[aria-label="WebFullscreen"]`)!
 
   const switcher = (el: HTMLElement, display: boolean) => {
     el.classList.add(display ? on : off)
@@ -213,9 +219,13 @@ const render = (it: UIInterface, $el: HTMLDivElement) => {
   }
 
   if (config.fullscreen) {
-    player.on('fullscreenchange', () =>
+    player.on('fullscreenchange', ({ payload }) =>
       setTimeout(() => {
-        switcher($fullscreen, isFullscreen(player))
+        if (payload.isWeb) {
+          switcher($webfullscreen, isWebFullscreen(player))
+        } else {
+          switcher($fullscreen, isFullscreen(player))
+        }
       })
     )
   }
@@ -262,11 +272,10 @@ const render = (it: UIInterface, $el: HTMLDivElement) => {
       case pipLabel:
         return player.togglePip()
       case fullscreenLabel:
-        if (isWebFullscreen(player) || !player.isFullscreenEnabled) {
-          player.emit('fullscreenchange', { isWeb: true })
-        } else {
-          player.toggleFullScreen()
-        }
+        player.toggleFullScreen()
+        return
+      case 'WebFullscreen':
+        player.emit('fullscreenchange', { isWeb: true })
         return
       case screenshotLabel:
         screenShot(player)

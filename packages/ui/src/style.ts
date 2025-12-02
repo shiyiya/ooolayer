@@ -50,15 +50,15 @@ export const root = (config: UiConfig) => {
           '-webkit-tap-highlight-color': 'rgba(0, 0, 0, 0)'
         },
         '& [hidden]': { display: 'none' }
-      },
-      {
-        [`@global .${webFullScreen} &`]: {
-          'font-size': isMobile ? '18px' : '22px'
-        },
-        [`@global .${fullscreen} &`]: {
-          'font-size': isMobile ? '18px' : '22px'
-        }
       }
+      // {
+      //   [`@global .${webFullScreen} &`]: {
+      //     'font-size': isMobile ? '18px' : '22px'
+      //   },
+      //   [`@global .${fullscreen} &`]: {
+      //     'font-size': isMobile ? '18px' : '22px'
+      //   }
+      // }
     )
   )
 }
