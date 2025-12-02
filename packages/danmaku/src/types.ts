@@ -5,13 +5,13 @@ export type Options = {
   /**
    * @default:144
    * */
-  speed?: number
-  opacity?: number
-  fontSize?: number
+  // speed?: number
+  // opacity?: number
+  // fontSize?: number
   /**
    * @default: 1
    * */
-  area?: number
+  // area?: number
   /**
    * @default: true
    * */
@@ -55,4 +55,13 @@ export interface Comment {
 
 export interface DanmakuContext extends Danmaku {
   comments: Comment[]
+}
+
+export interface Settings {
+  opacity: number
+  area: number
+  fontSize: number
+  speed: number
+  shieldTypes: string[]
+  borderType: number
 }

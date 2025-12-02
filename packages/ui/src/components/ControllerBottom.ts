@@ -89,6 +89,9 @@ const render = (it: UIInterface, $el: HTMLDivElement) => {
     player.locales.get('Next')
   ]
 
+  const isCenterProgress =
+    (config.theme.progress?.position == 'auto' && isMobile) || config.theme.progress?.position == 'center'
+
   const [previousSvg, nextSvg] = [Icons.get('previous') || '', Icons.get('next') || '']
   const $dom = (it.$controllerBottom = $.create(
     `div.${controllers}`,
@@ -125,7 +128,7 @@ const render = (it: UIInterface, $el: HTMLDivElement) => {
 
     </div>
 
-    <div class="${centerProgressWrap}"></div>
+    ${isCenterProgress ? `<div class="${centerProgressWrap}"></div>` : ''}
 
     <div class="${withIcon}">
       <div class="${dropdown} ${dropdownHoverable}">
@@ -187,10 +190,9 @@ const render = (it: UIInterface, $el: HTMLDivElement) => {
     </div>`
   ))
 
-  if (
-    (config.theme.progress?.position == 'auto' && isMobile) ||
-    config.theme.progress?.position == 'center'
-  ) {
+  if (isCenterProgress) {
+    console.log('??')
+
     renderProgress(it, $dom.querySelector(`.${centerProgressWrap}`)!)
   } else {
     renderProgress(it, el)

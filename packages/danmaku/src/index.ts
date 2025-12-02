@@ -2,12 +2,23 @@ import type { Player, PlayerPlugin, RequiredPartial } from '@oplayer/core'
 import { $, isMobile } from '@oplayer/core'
 import { default as _Danmaku } from 'danmaku'
 import { danmakuParseFromUrl } from './danmaku-parse'
-import type { Comment, DanmakuContext, Options } from './types'
+import type { Comment, DanmakuContext, Options, Settings } from './types'
 import danmakuSvg from './danmaku.svg?raw'
 import { registerInput } from './sender'
 import Heatmap from './heatmap'
 
 export * from './types'
+
+const STORAGE_KEY = 'ooolayer.danmaku-settings'
+
+const defaults: Settings = {
+  opacity: 80,
+  area: 50,
+  fontSize: 100,
+  speed: 50,
+  shieldTypes: [],
+  borderType: 0
+}
 
 // oic=cid
 // https://cors-flame.vercel.app/api/stream?url=https://api.bilibili.com/x/v1/dm/list.so?oid=144541892
@@ -25,18 +36,41 @@ export default class Danmaku implements PlayerPlugin {
   $root: HTMLDivElement
 
   options: RequiredPartial<Options, 'source' | 'onEmit' | 'customHeatmap'> = {
-    speed: 144,
-    opacity: 1,
+    // speed: 144,
+    // opacity: 1,
+    // area: 1,
+    // fontSize: 1,
     engine: 'dom',
-    area: 1,
-    fontSize: 1,
     heatmap: true,
     enable: true,
     displaySender: false
   }
 
+  settings: Settings
+
   constructor(options = {} as Options) {
     Object.assign(this.options, options)
+
+    const loadSettings = (): Settings => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY)
+        if (!raw) return { ...defaults }
+        const parsed = JSON.parse(raw)
+        return { ...defaults, ...parsed } as Settings
+      } catch {
+        return { ...defaults }
+      }
+    }
+
+    this.settings = loadSettings()
+  }
+
+  saveSettings(s: Settings) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(s))
+    } catch {
+      // ignore
+    }
   }
 
   apply(player: Player) {
@@ -71,7 +105,7 @@ export default class Danmaku implements PlayerPlugin {
     this.registerSetting()
     this.changeSource(this.options.source)
     if (this.options.displaySender && !isMobile) {
-      registerInput(player, danmaku, this.options as any)
+      registerInput(player, danmaku, this)
     }
 
     return this
@@ -98,7 +132,7 @@ export default class Danmaku implements PlayerPlugin {
       }
 
       const { danmaku, options } = this
-      const { fontSize, enable, heatmap } = options
+      const { enable, heatmap } = options
 
       //@ts-ignore
       if (!danmaku._) return
@@ -111,7 +145,10 @@ export default class Danmaku implements PlayerPlugin {
       })
 
       this.loaded = true
-      this.setFontSize(fontSize)
+
+      this.setFontSize(this.settings.fontSize / 100)
+      this.blockByShieldTypes()
+      this.setCommentStyle()
       if (enable) danmaku.show()
       if (heatmap) this.heatmap.enable(customHeatmap)
     } catch (error) {
@@ -130,7 +167,7 @@ export default class Danmaku implements PlayerPlugin {
 
   registerSetting() {
     const { danmaku, player } = this
-    const { enable, heatmap: heatmapEnable, opacity, area } = this.options
+    const { enable, heatmap: heatmapEnable } = this.options
 
     player.context.ui?.setting.register({
       name: player.locales.get('Danmaku'),
@@ -167,53 +204,57 @@ export default class Danmaku implements PlayerPlugin {
             if (value) this.heatmap.enable()
             else this.heatmap.disable()
           }
-        },
-        {
-          type: 'slider',
-          key: 'danmaku-font',
-          max: 1.25,
-          min: 0.25,
-          step: 0.25,
-          default: 1,
-          name: player.locales.get('FontSize'),
-          onChange: (value: any) => {
-            this.options.fontSize = value
-            this.setFontSize(value)
-          }
-        },
-        {
-          type: 'slider',
-          key: 'danmaku-opacity',
-          name: player.locales.get('Opacity'),
-          max: 1,
-          min: 0.1,
-          step: 0.1,
-          default: opacity,
-          onChange: (value: any) => {
-            this.options.opacity = value
-            this.$root.style.opacity = value
-          }
-        },
-        {
-          type: 'slider',
-          key: 'danmaku-area',
-          name: player.locales.get('Display Area'),
-          max: 1,
-          min: 0.1,
-          step: 0.1,
-          default: area,
-          onChange: (value: any) => {
-            this.options.area = value
-            this.$root.style.height = `${value * 100}%`
-            danmaku.resize()
-          }
         }
+        // {
+        //   type: 'slider',
+        //   key: 'danmaku-font',
+        //   max: 1.25,
+        //   min: 0.25,
+        //   step: 0.25,
+        //   default: 1,
+        //   name: player.locales.get('FontSize'),
+        //   onChange: (value: any) => {
+        //     this.options.fontSize = value
+        //     this.setFontSize(value)
+        //   }
+        // },
+        // {
+        //   type: 'slider',
+        //   key: 'danmaku-opacity',
+        //   name: player.locales.get('Opacity'),
+        //   max: 1,
+        //   min: 0.1,
+        //   step: 0.1,
+        //   default: opacity,
+        //   onChange: (value: any) => {
+        //     this.options.opacity = value
+        //     this.$root.style.opacity = value
+        //   }
+        // },
+        // {
+        //   type: 'slider',
+        //   key: 'danmaku-area',
+        //   name: player.locales.get('Display Area'),
+        //   max: 1,
+        //   min: 0.1,
+        //   step: 0.1,
+        //   default: area,
+        //   onChange: (value: any) => {
+        //     this.options.area = value
+        //     this.$root.style.height = `${value * 100}%`
+        //     danmaku.resize()
+        //   }
+        // }
       ]
     })
   }
 
   render() {
-    const { opacity, area, engine, speed, heatmap, customHeatmap } = this.options
+    const { engine, heatmap, customHeatmap } = this.options
+    const { opacity, area, speed } = this.settings
+
+    const spend_ = 144 * 2 * (speed / 100)
+
     const player = this.player
     this.$root = $.render($.create('div'), player.$root)
     this.$root.style.cssText = `height:${area * 100}%;opacity:${opacity};font-weight: normal;position: absolute;left: 0;top: 0;width: 100%;height: 100%;overflow: hidden;pointer-events: none;text-shadow: rgb(0 0 0) 1px 0px 1px, rgb(0 0 0) 0px 1px 1px, rgb(0 0 0) 0px -1px 1px, rgb(0 0 0) -1px 0px 1px;color:#fff;`
@@ -222,8 +263,47 @@ export default class Danmaku implements PlayerPlugin {
       media: player.$video,
       engine: engine,
       comments: [],
-      speed: isMobile ? speed / 1.5 : speed
+      speed: isMobile ? spend_ / 1.5 : spend_
     }) as any
     this.heatmap = new Heatmap(player, this.danmaku, heatmap, customHeatmap)
+  }
+
+  setCommentStyle() {
+    const settings = this.settings
+    this.danmaku.comments.forEach((comment) => {
+      if (!comment.style) comment.style = {}
+      if (settings.borderType === 0) {
+        // heavy
+        // @ts-ignore
+        comment.style.textShadow = `
+              -2px -2px 0 #000,
+              2px -2px 0 #000,
+              -2px 2px 0 #000,
+              2px 2px 0 #000`
+      } else if (settings.borderType === 1) {
+        // stroke
+        // @ts-ignore
+        comment.style.textShadow = `
+              -1px -1px 0 #000,
+              1px -1px 0 #000,
+              -1px 1px 0 #000,
+              1px 1px 0 #000`
+      } else if (settings.borderType === 2) {
+        // shadow
+        // @ts-ignore
+        comment.style.textShadow = `2px 2px 2px #000`
+      }
+    })
+  }
+
+  blockByShieldTypes() {
+    this.danmaku.comments.forEach((comment) => {
+      if (this.settings.shieldTypes.includes(comment.mode as any)) {
+        comment.render = () => document.createElement('div')
+      } else {
+        comment.render = undefined
+      }
+    })
+    this.danmaku.clear()
   }
 }

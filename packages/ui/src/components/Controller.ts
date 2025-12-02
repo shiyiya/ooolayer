@@ -34,9 +34,9 @@ const render = (it: UIInterface) => {
     ) {
       return
     }
-    addClass(player.$root, controllerHidden)
-    player.$root.setAttribute(DATA_CONTROLLER_HIDDEN, 'true')
-    player.emit('controlshidden', false)
+    // addClass(player.$root, controllerHidden)
+    // player.$root.setAttribute(DATA_CONTROLLER_HIDDEN, 'true')
+    // player.emit('controlshidden', false)
   }
 
   const { callee: debounceHideCtrl, clear: cancelHideCtrl } = debounce(hideCtrl, CTRL_HIDE_DELAY)

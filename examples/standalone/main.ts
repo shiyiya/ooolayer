@@ -159,12 +159,12 @@ const init = () => {
         }
       }),
 
-      hls({ forceHLS: true, library: 'https://cdn.jsdelivr.net/npm/hls.js@latest' })
-      // new Danmaku({
-      //   enable: true,
-      //   displaySender: true
-      //   // source: DANMAKU //SUPER_DANMAKU
-      // })
+      hls({ forceHLS: true, library: 'https://cdn.jsdelivr.net/npm/hls.js@latest' }),
+      new Danmaku({
+        enable: true,
+        displaySender: true,
+        source: DANMAKU //SUPER_DANMAKU
+      })
     ])
     .create()
 }
